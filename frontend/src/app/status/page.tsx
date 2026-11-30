@@ -42,7 +42,7 @@ export default async function StatusPage() {
             From 5pm on Friday 11 December until 1pm on Tuesday 15 December 2026. SelfSubmit stays open for your
             records. Quarterly updates cannot be sent to HMRC during that window. Check{" "}
             <a
-              href="https://api-platform-status.tax.service.gov.uk/"
+              href="https://api-platform-status.production.tax.service.gov.uk/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-2"

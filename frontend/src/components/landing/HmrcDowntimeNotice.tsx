@@ -25,7 +25,7 @@ export function HmrcDowntimeNotice() {
       HMRC Making Tax Digital is unavailable from 5pm on Friday 11 December until 1pm on Tuesday 15 December 2026.
       SelfSubmit stays open for your records, but quarterly updates cannot be sent to HMRC in that window. Check{" "}
       <a
-        href="https://api-platform-status.tax.service.gov.uk/"
+        href="https://api-platform-status.production.tax.service.gov.uk/"
         target="_blank"
         rel="noopener noreferrer"
         className="font-semibold text-white underline underline-offset-2"
