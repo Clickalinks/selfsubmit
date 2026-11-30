@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { HmrcMtdRecognisedMark } from "@/components/brand/HmrcMtdRecognisedMark";
+import { HmrcDowntimeNotice } from "@/components/landing/HmrcDowntimeNotice";
 import { HOMEPAGE_MTD_INFO_BLOCKS } from "@/data/mtdInfoBlocks";
 
 export function MtdInfoBlocksSection() {
@@ -22,6 +23,7 @@ export function MtdInfoBlocksSection() {
 
       <div className="relative flex flex-1 flex-col px-3 py-6 pb-10 sm:px-8 sm:py-10 sm:pb-12 lg:px-12 lg:py-12 lg:pb-14">
         <div className="mx-auto w-full max-w-[1600px] text-center">
+          <HmrcDowntimeNotice />
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-200/95 sm:text-sm">
             Making Tax Digital
           </p>
