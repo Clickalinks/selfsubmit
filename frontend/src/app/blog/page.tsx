@@ -217,6 +217,19 @@ export default function BlogPage() {
             </p>
           </div>
 
+          <aside className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-relaxed text-amber-950">
+            <p>
+              <strong>HMRC downtime:</strong> Making Tax Digital is scheduled to be unavailable from 5pm on Friday 11
+              December until 1pm on Tuesday 15 December 2026. You can keep records in SelfSubmit. You cannot send an
+              update to HMRC in that window.
+            </p>
+            <p className="mt-2">
+              <strong>One update per income source.</strong> A self-employment update does not cover UK property, and
+              the other way around. Most people stay on standard quarters (6 April). Calendar quarters apply only if
+              you elected them with HMRC.
+            </p>
+          </aside>
+
           <ol className="mt-8 space-y-3">
             {YEAR_TIMELINE.map((item) => (
               <li key={item.date} className={`rounded-2xl border p-4 sm:p-5 ${statusStyles(item.status)}`}>

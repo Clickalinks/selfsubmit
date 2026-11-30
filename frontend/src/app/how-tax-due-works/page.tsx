@@ -75,7 +75,8 @@ export default function HowTaxDueWorksPage() {
         </li>
         <li>
           <strong className="text-brand-black">HMRC correspondence</strong> — You may receive online messages or postal
-          notices. Treat the online tax calculation as authoritative.
+          notices. For a 2025/26 payment, HMRC may show what you owe in both the Self Assessment account and the MTD
+          account. Check both. Treat the online tax calculation as authoritative.
         </li>
         <li>
           <strong className="text-brand-black">SelfSubmit</strong> — Use SelfSubmit for digital records, receipts,

@@ -107,11 +107,13 @@ export const MTD_CATEGORY_CONTENT: MtdCategoryContent[] = [
       "Anyone required to follow MTD for Income Tax must meet the quarterly timetable HMRC sets for their business. VAT-registered businesses have separate VAT Return deadlines.",
     whatYouNeedToDo: [
       "Note your quarterly period end dates in your software or calendar.",
-      "Submit each quarterly update by the deadline HMRC gives you.",
-      "Complete your final declaration and pay any tax due by 31 January after the tax year.",
+      "Send a separate quarterly update for each income source, such as self-employment and UK property.",
+      "For 2026/27 the next standard deadline for most people is 7 February 2027, then 7 May 2027.",
+      "The 2025/26 Self Assessment deadline remains 31 January 2027. From 6 April 2027, MTD is planned to include qualifying income over £30,000.",
     ],
     keyPoints: [
-      "Missing a quarterly update can result in penalties.",
+      "HMRC Making Tax Digital is scheduled to be unavailable from 5pm on 11 December until 1pm on 15 December 2026.",
+      "Missing a quarterly update can result in penalties. The first-year penalty points position is explained on GOV.UK.",
       "Payment on account dates (31 January and 31 July) still apply for many taxpayers.",
     ],
     hmrcLinks: [
@@ -259,11 +261,13 @@ export const MTD_CATEGORY_CONTENT: MtdCategoryContent[] = [
       "Businesses below income thresholds are not required to join MTD ITSA yet. Those above thresholds who genuinely cannot use digital tools may seek an exemption.",
     whatYouNeedToDo: [
       "Check whether your income is below the threshold.",
-      "If you believe you qualify for exemption, follow HMRC’s application process.",
+      "If you claimed averaging relief on the 2024/25 return (SA103 as an individual, or SA104 as a partner), HMRC says you do not need MTD for Income Tax for 2026/27. If your qualifying income is over £30,000 in 2025/26, you are expected to start from 2027/28.",
+      "If you believe you qualify for another exemption, follow HMRC’s application process.",
       "Otherwise, use compatible software and keep digital records.",
     ],
     keyPoints: [
       "Being unfamiliar with technology is not usually enough for an exemption alone.",
+      "Averaging relief is a specific 2026/27 exception. Confirm it on GOV.UK rather than assuming it.",
       "VAT MTD has separate exemption rules from income tax MTD.",
     ],
     hmrcLinks: [
@@ -303,17 +307,19 @@ export const MTD_CATEGORY_CONTENT: MtdCategoryContent[] = [
     summary:
       "Four updates per year summarise your income and expenses — they are not your final tax calculation.",
     whatItIs:
-      "Quarterly updates send HMRC a summary of your business income and expenses for each quarter of your accounting period. They help HMRC keep your tax position up to date during the year.",
+      "Quarterly updates send HMRC a summary of your business income and expenses for each quarter. You send one update for each income source. A self-employment update does not also meet the property update, and the other way around.",
     whoItAppliesTo:
-      "All businesses and landlords within MTD for Income Tax must submit them on schedule unless HMRC confirms otherwise.",
+      "All businesses and landlords within MTD for Income Tax must submit them on schedule unless HMRC confirms otherwise. New sign-ups are placed on standard reporting (6 April to 5 April). Calendar quarters are only used if you elect them.",
     whatYouNeedToDo: [
-      "Complete each update in your software before the deadline.",
-      "Review figures against bank statements and records.",
+      "Complete each update in your software before the deadline, for every income source HMRC is expecting.",
+      "Check the update covers the full quarter HMRC has given you, then review it against your records.",
+      "After a successful send, keep the confirmation in SelfSubmit. That is how you show the update went to HMRC.",
       "Correct errors in a later update if you find mistakes.",
     ],
     keyPoints: [
-      "Updates use cumulative or period figures depending on HMRC guidance for your software.",
-      "You still file a final declaration after the tax year ends.",
+      "Figures are usually cumulative through the tax year.",
+      "After the last quarterly update you still complete a tax return. SelfSubmit does not submit that return yet.",
+      "If an income source has ceased, update or cease it in your HMRC online account. Do not leave a dead source expecting updates.",
     ],
     hmrcLinks: [
       { label: "GOV.UK — Making Tax Digital for Income Tax", url: "https://www.gov.uk/government/collections/making-tax-digital-for-income-tax-for-businesses-step-by-step" },
@@ -331,9 +337,9 @@ export const MTD_CATEGORY_CONTENT: MtdCategoryContent[] = [
     whoItAppliesTo:
       "Everyone within MTD for Income Tax must submit a final declaration in addition to quarterly updates.",
     whatYouNeedToDo: [
-      "Gather all income records for the tax year.",
-      "Complete the final declaration in your MTD software.",
-      "Pay any balance due by the Self Assessment deadline.",
+      "Send the last quarterly update for each income source first.",
+      "Then complete the tax return in MTD-compatible software. SelfSubmit does not submit that return yet — use your HMRC Personal Tax Account or other compatible software.",
+      "Before you pay, check both your Self Assessment account and your MTD account. HMRC may show the 2025/26 amount across the two.",
     ],
     keyPoints: [
       "Your final declaration must match your quarterly updates unless you explain changes.",

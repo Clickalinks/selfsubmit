@@ -55,7 +55,7 @@ export const MTD_INFO_BLOCK_EXTRAS: Record<string, MtdInfoBlockExtras> = {
       "31 July payment on account applies to many taxpayers",
     ],
     additionalDetail:
-      "Your software or HMRC account shows the exact due date for each quarterly period. Calendar reminders should cover both submissions and payments. Agents can file on your behalf but you remain responsible for timeliness.",
+      "Your software or HMRC account shows the exact due date for each quarterly period. For 2026/27 the standard deadlines are 7 August, 7 November, 7 February and 7 May. The 2025/26 Self Assessment deadline is 31 January 2027. From 6 April 2027, MTD is planned for qualifying income over £30,000. HMRC has scheduled Making Tax Digital downtime from 5pm on 11 December until 1pm on 15 December 2026.",
     commonMistakes: [
       "Only diarising January and forgetting quarterly updates",
       "Believing an extension for one obligation covers all HMRC deadlines",
@@ -162,7 +162,7 @@ export const MTD_INFO_BLOCK_EXTRAS: Record<string, MtdInfoBlockExtras> = {
       "Below-threshold taxpayers are outside MTD ITSA scope for now",
     ],
     additionalDetail:
-      "Being uncomfortable with technology is usually not enough on its own. VAT MTD exemptions are assessed separately. If exempt, you may still need to keep records and file through other channels HMRC specifies.",
+      "Being uncomfortable with technology is usually not enough on its own. HMRC updated its exemption guidance in November 2026: if you claimed averaging relief on the 2024/25 tax return, using SA103 as an individual or SA104 as a partner, you do not need MTD for Income Tax for 2026/27. If your qualifying income is above £30,000 in 2025/26, you need it from 2027/28. Confirm this on GOV.UK. VAT MTD exemptions are assessed separately.",
     commonMistakes: [
       "Assuming exemption without applying or checking income",
       "Confusing VAT and income tax exemption rules",
@@ -198,11 +198,11 @@ export const MTD_INFO_BLOCK_EXTRAS: Record<string, MtdInfoBlockExtras> = {
       "Errors can often be corrected in a later update",
     ],
     additionalDetail:
-      "Software may show cumulative or period figures depending on HMRC rules for MTD ITSA. Review each update before submitting. Keep notes if figures change significantly from earlier quarters.",
+      "Send a separate update for each qualifying income source. Self-employment and UK property are not covered by one submission. Most people use standard quarters from 6 April. Calendar quarters apply only after an election, and HMRC needs time to refresh the obligations before the first update. In SelfSubmit, a successful send is stored in your submission history. That is the confirmation the update reached HMRC.",
     commonMistakes: [
       "Submitting guessed figures without reconciling the bank",
-      "Thinking quarterly submission replaces the final declaration",
-      "Forgetting property or second trade income in one update",
+      "Thinking one update covers both a trade and a rental property",
+      "Thinking a quarterly update replaces the tax return",
     ],
     selfSubmitTip:
       "SelfSubmit monthly records roll up into clear totals ready for your quarterly HMRC update.",
@@ -216,7 +216,7 @@ export const MTD_INFO_BLOCK_EXTRAS: Record<string, MtdInfoBlockExtras> = {
       "Reliefs such as Marriage Allowance may be claimed here",
     ],
     additionalDetail:
-      "Your final declaration should align with quarterly updates unless you document why figures changed. HMRC produces a tax calculation you should review before paying any balance due.",
+      "HMRC’s November 2026 guidance is clear: after the final quarterly update you still submit the tax return, and you should adjust income and expenses and include every other taxable source before you do. SelfSubmit does not submit that return yet. For a 2025/26 payment, the amount owed can appear across both the Self Assessment account and the MTD account. Check both before you pay.",
     commonMistakes: [
       "Omitting employment or investment income",
       "Not claiming available reliefs or allowances",
