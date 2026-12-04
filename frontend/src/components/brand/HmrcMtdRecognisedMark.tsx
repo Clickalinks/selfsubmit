@@ -1,5 +1,7 @@
-import { GOVUK_MTD_COMPATIBLE_SOFTWARE_FINDER } from "@/lib/govuk-mtd-links";
-import { HMRC_RECOGNISED_TERM } from "@/lib/hmrc-software-choices";
+import {
+  hmrcRecognisedMarkAriaLabel,
+  hmrcRecognisedMarkHref,
+} from "@/lib/hmrc-software-choices";
 
 type MarkSize = "header" | "footer" | "sidebar";
 
@@ -12,6 +14,7 @@ const SIZE: Record<MarkSize, string> = {
 /**
  * Official HMRC “MTD ready — Recognised by HMRC” trademark (F2N4QK).
  * Do not recolour. On dark surfaces sit it on a white plate.
+ * Links to SelfSubmit’s Software Choices product page when listed.
  */
 export function HmrcMtdRecognisedMark({
   size = "footer",
@@ -20,10 +23,11 @@ export function HmrcMtdRecognisedMark({
   size?: MarkSize;
   onDark?: boolean;
 }) {
+  const ariaLabel = hmrcRecognisedMarkAriaLabel();
   const mark = (
     <img
       src="/brand/hmrc-mtd-recognised.svg"
-      alt={`MTD ready. ${HMRC_RECOGNISED_TERM}`}
+      alt={ariaLabel}
       className={`${SIZE[size]} object-contain`}
     />
   );
@@ -36,11 +40,11 @@ export function HmrcMtdRecognisedMark({
 
   return (
     <a
-      href={GOVUK_MTD_COMPATIBLE_SOFTWARE_FINDER}
+      href={hmrcRecognisedMarkHref()}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex shrink-0 no-underline"
-      aria-label={`MTD ready. ${HMRC_RECOGNISED_TERM} — view compatible software on GOV.UK`}
+      aria-label={ariaLabel}
     >
       {inner}
     </a>
