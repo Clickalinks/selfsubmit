@@ -66,3 +66,138 @@ body {
     display: none !important;
   }
 }
+
+/* Homepage Christmas layer — snow and fairy lights. Pointer-events stay off. */
+.xmas-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.xmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-evenly;
+  height: 36px;
+  padding: 0 4px;
+}
+
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 2%;
+  right: 2%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 214, 0.55), transparent);
+}
+
+.xmas-bulb {
+  --glow: rgba(255, 214, 120, 0.95);
+  position: relative;
+  width: 12px;
+  height: 16px;
+  margin-top: 12px;
+  border-radius: 40% 40% 50% 50%;
+  background: #fff6d5;
+  animation: xmas-twinkle 1.15s linear infinite;
+}
+
+.xmas-bulb:nth-child(4n + 1) {
+  --glow: rgba(255, 70, 70, 0.9);
+  background: #ff5d5d;
+}
+
+.xmas-bulb:nth-child(4n + 2) {
+  --glow: rgba(255, 250, 220, 0.95);
+  background: #fffef6;
+}
+
+.xmas-bulb:nth-child(4n + 3) {
+  --glow: rgba(255, 190, 60, 0.95);
+  background: #ffe08a;
+}
+
+.xmas-bulb:nth-child(4n + 4) {
+  --glow: rgba(80, 230, 140, 0.85);
+  background: #8dffc0;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: 0;
+  animation: xmas-fall linear infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.65));
+  will-change: transform;
+}
+
+.xmas-flake-shape {
+  display: block;
+  animation: xmas-tumble linear infinite;
+  animation-duration: var(--spin, 8s);
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  58% {
+    opacity: 1;
+    filter: brightness(1.35);
+    box-shadow: 0 0 14px 4px var(--glow);
+  }
+  62%,
+  100% {
+    opacity: 0.12;
+    filter: brightness(0.2);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes xmas-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0);
+  }
+}
+
+@keyframes xmas-tumble {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(var(--drift, 24px)) rotate(180deg);
+  }
+  100% {
+    transform: translateX(0) rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .xmas-lights {
+    height: 28px;
+  }
+
+  .xmas-bulb {
+    width: 8px;
+    height: 11px;
+    margin-top: 8px;
+  }
+
+  .xmas-flake:nth-child(odd) {
+    display: none;
+  }
+
+  .xmas-flake-shape {
+    width: 22px;
+    height: 22px;
+  }
+}
+

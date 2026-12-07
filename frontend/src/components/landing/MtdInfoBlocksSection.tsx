@@ -2,10 +2,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { HmrcMtdRecognisedMark } from "@/components/brand/HmrcMtdRecognisedMark";
+import { ChristmasHero, isChristmasSeason } from "@/components/landing/ChristmasHero";
 import { HmrcDowntimeNotice } from "@/components/landing/HmrcDowntimeNotice";
 import { HOMEPAGE_MTD_INFO_BLOCKS } from "@/data/mtdInfoBlocks";
 
 export function MtdInfoBlocksSection() {
+  const festive = isChristmasSeason();
+
   return (
     <section
       id="mtd-info-blocks"
@@ -20,8 +23,13 @@ export function MtdInfoBlocksSection() {
         }}
         aria-hidden
       />
+      {festive ? <ChristmasHero /> : null}
 
-      <div className="relative flex flex-1 flex-col px-3 py-6 pb-10 sm:px-8 sm:py-10 sm:pb-12 lg:px-12 lg:py-12 lg:pb-14">
+      <div
+        className={`relative z-10 flex flex-1 flex-col px-3 pb-10 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14 ${
+          festive ? "pt-14 sm:pt-16" : "py-6 sm:py-10 lg:py-12"
+        }`}
+      >
         <div className="mx-auto w-full max-w-[1600px] text-center">
           <HmrcDowntimeNotice />
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-200/95 sm:text-sm">
