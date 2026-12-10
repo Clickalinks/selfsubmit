@@ -102,7 +102,7 @@ function DashboardSetupWizardInner({
       : null;
     data.businesses = businessData?.businesses ?? data.businesses;
     setBizStatus(data);
-    if (data.primaryBusiness) {
+    if (!data.canCreateBusiness && data.primaryBusiness) {
       setBizName(data.primaryBusiness.name);
       setBizCategory(data.primaryBusiness.category || ALL_PROFESSIONS[0] || "");
     }
@@ -183,6 +183,8 @@ function DashboardSetupWizardInner({
           body: JSON.stringify({ businessId: newBusinessId }),
         });
       }
+      setBizName("");
+      setBizCategory(ALL_PROFESSIONS[0] ?? "");
       router.refresh();
       await refreshBusinessStatus();
     } finally {
@@ -387,17 +389,26 @@ function DashboardSetupWizardInner({
 
               {isExpanded && step.id === 3 ? (
                 <div className="mt-4 border-t border-brand-green/10 pt-4">
-                  {hasBusiness && activeBusinessName ? (
-                    <div className="space-y-3">
-                      <p className="text-sm text-slate-600">
-                        Working on{" "}
-                        <span className="font-semibold text-slate-900">{activeBusinessName}</span>. Switch if you have
-                        more than one.
-                      </p>
-                      <BusinessSwitcher basePath="/dashboard" />
-                    </div>
-                  ) : (
+                  {(bizStatus?.businesses?.length ?? 0) > 0 ? (
+                    <ul className="mb-4 space-y-2">
+                      {bizStatus?.businesses?.map((b) => (
+                        <li
+                          key={b.id}
+                          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
+                        >
+                          <span className="font-semibold text-slate-900">{b.name}</span>
+                          <span className="text-slate-500"> · {b.category}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {bizStatus?.canCreateBusiness !== false ? (
                     <form className="space-y-4" onSubmit={(e) => void saveBusiness(e)}>
+                      {hasBusiness ? (
+                        <p className="text-sm text-slate-600">
+                          Add the next business and its type. The monthly form stays until the last step.
+                        </p>
+                      ) : null}
                       <div>
                         <label htmlFor="setup-biz-name" className="block text-sm font-semibold text-slate-800">
                           Business name
@@ -427,10 +438,19 @@ function DashboardSetupWizardInner({
                         className="inline-flex items-center gap-2 rounded-xl bg-brand-green px-5 py-3 text-sm font-bold text-white hover:bg-brand-green-dark disabled:opacity-60"
                       >
                         {bizSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                        {bizSubmitting ? "Saving…" : "Save business"}
+                        {bizSubmitting ? "Saving…" : hasBusiness ? "Save next business" : "Save business"}
                       </button>
                     </form>
-                  )}
+                  ) : hasBusiness && activeBusinessName ? (
+                    <div className="space-y-3">
+                      <p className="text-sm text-slate-600">
+                        Working on{" "}
+                        <span className="font-semibold text-slate-900">{activeBusinessName}</span>. Switch if you have
+                        more than one. Continue with the next setup step when you are ready.
+                      </p>
+                      <BusinessSwitcher basePath="/dashboard" />
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
 
@@ -611,13 +631,14 @@ function DashboardSetupWizardInner({
               {isExpanded && step.id === 7 ? (
                 <div className="mt-4 border-t border-brand-green/10 pt-4">
                   <p className="text-sm text-slate-600">
-                    Setup is complete. Open the monthly form to record this quarter’s figures.
+                    The seven setup steps are done. If you wish, fill in your monthly form now. You can also leave it
+                    and come back later.
                   </p>
                   <Link
                     href={submitHref}
                     className="mt-3 inline-flex items-center gap-2 rounded-xl bg-brand-green px-5 py-3 text-sm font-bold text-white shadow-md shadow-brand-green/25 hover:bg-brand-green-dark"
                   >
-                    Open monthly form
+                    Fill in your monthly form, if you wish
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

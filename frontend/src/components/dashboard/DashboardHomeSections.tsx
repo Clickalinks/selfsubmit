@@ -94,7 +94,7 @@ function todayCta({
   submitHref,
 }: TodayCardProps): { href: string; label: string } {
   if (hmrcSandboxReady) {
-    return { href: submitHref ?? "/submit", label: "Open monthly form" };
+    return { href: submitHref ?? "/submit", label: "Fill in your monthly form, if you wish" };
   }
   if (!hasPlan) return { href: "/pricing", label: "Choose subscription" };
   if (!hasBusiness) return { href: "/dashboard#setup-wizard", label: "Select business" };

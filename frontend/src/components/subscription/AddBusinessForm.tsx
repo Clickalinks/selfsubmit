@@ -50,7 +50,7 @@ export function AddBusinessForm() {
       : null;
     data.businesses = businessData?.businesses ?? data.businesses;
     setStatus(data);
-    if (data.primaryBusiness) {
+    if (!data.canCreateBusiness && data.primaryBusiness) {
       setName(data.primaryBusiness.name);
       setCategory(data.primaryBusiness.category || ALL_PROFESSIONS[0] || "");
     }
@@ -90,10 +90,10 @@ export function AddBusinessForm() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ businessId: newBusinessId }),
         });
-        router.push(`/submit?businessId=${encodeURIComponent(newBusinessId)}`);
-      } else {
-        router.push("/submit");
       }
+      setName("");
+      setCategory(ALL_PROFESSIONS[0] ?? "");
+      router.push("/dashboard#setup-wizard");
       router.refresh();
     } finally {
       setSubmitting(false);
@@ -122,7 +122,7 @@ export function AddBusinessForm() {
         <div className="rounded-2xl border border-black/10 bg-white px-5 py-5 shadow-sm">
           <p className="text-sm font-semibold text-brand-black">Switch business</p>
           <div className="mt-3">
-            <BusinessSwitcher basePath="/submit" />
+            <BusinessSwitcher basePath="/dashboard" />
           </div>
         </div>
 
@@ -130,16 +130,12 @@ export function AddBusinessForm() {
           <ul className="space-y-2">
             {businesses.map((b) => (
               <li key={b.id}>
-                <Link
-                  href={`/submit?businessId=${encodeURIComponent(b.id)}`}
-                  className="flex items-center justify-between rounded-xl border border-black/10 bg-white px-4 py-3 text-sm transition hover:border-brand-green/30 hover:bg-brand-mint/20"
-                >
+                <div className="flex items-center justify-between rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
                   <span>
                     <span className="font-semibold text-brand-black">{b.name}</span>
                     <span className="text-brand-muted"> · {b.category}</span>
                   </span>
-                  <span className="font-semibold text-brand-green">Open form →</span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -164,9 +160,9 @@ export function AddBusinessForm() {
       </p>
 
       {status.businessCount > 0 && status.canCreateBusiness ? (
-        <div className="mt-4">
-          <BusinessSwitcher basePath="/submit" />
-        </div>
+        <p className="mt-3 text-sm text-brand-muted">
+          Saved businesses stay on your setup list. Add the next one here, then continue the remaining steps. The monthly form comes last, and only if you want it.
+        </p>
       ) : null}
 
       {setupExisting ? (

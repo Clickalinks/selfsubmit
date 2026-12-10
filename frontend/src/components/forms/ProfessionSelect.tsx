@@ -84,7 +84,7 @@ export function ProfessionSelect({
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
           required={required}
-          size={Math.min(Math.max(options.length, 1), 8)}
+          size={query.trim() ? Math.min(Math.max(options.length, 1), 6) : undefined}
           className={`${selectClass} max-h-56`}
         >
           {!required ? <option value="">Select your business type…</option> : null}
