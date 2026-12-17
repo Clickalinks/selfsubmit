@@ -119,12 +119,12 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-4 border-t border-gray-700 pt-6">
-          <div aria-hidden="true" />
+        <div className="mt-8 grid grid-cols-1 items-center justify-items-center gap-y-4 border-t border-gray-700 pt-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:justify-items-stretch md:gap-x-4">
+          <div className="hidden md:block" aria-hidden="true" />
           <FooterCopyright />
           <Link
             href="/about#company-information"
-            className="flex items-center justify-self-end gap-2.5 no-underline"
+            className="flex items-center gap-2.5 no-underline md:justify-self-end"
           >
             <span className="text-xs text-gray-500">Developed by</span>
             <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-black/5">
