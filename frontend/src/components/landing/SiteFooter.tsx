@@ -119,8 +119,26 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-gray-700 pt-6">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-4 border-t border-gray-700 pt-6">
+          <div aria-hidden="true" />
           <FooterCopyright />
+          <Link
+            href="/about#company-information"
+            className="flex items-center justify-self-end gap-2.5 no-underline"
+          >
+            <span className="text-xs text-gray-500">Developed by</span>
+            <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-black/5">
+              <Image
+                src="/brand/clicado-logo.png"
+                alt="Clicado Media UK Ltd"
+                width={970}
+                height={260}
+                className="h-7 w-auto sm:h-8"
+                unoptimized
+                loading="eager"
+              />
+            </span>
+          </Link>
         </div>
       </div>
     </footer>
