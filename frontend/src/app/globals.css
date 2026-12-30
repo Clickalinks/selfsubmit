@@ -66,3 +66,89 @@ body {
     display: none !important;
   }
 }
+
+/* Homepage New Year layer — firework burst, floating confetti, badge drop. */
+@keyframes ny-firework-burst {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ny-firework-burst-flipped {
+  0% {
+    transform: scaleX(-0.15) scaleY(0.15);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(-1) scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ny-float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(10deg);
+  }
+}
+
+@keyframes ny-shimmer-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+@keyframes ny-badge-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ny-animate-firework-left {
+  transform-origin: 40% 42%;
+  animation: ny-firework-burst 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ny-animate-firework-right {
+  transform-origin: 60% 42%;
+  animation: ny-firework-burst-flipped 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.ny-animate-float {
+  animation: ny-float-slow 5s ease-in-out infinite;
+}
+
+.ny-animate-float-delayed {
+  animation: ny-float-slow 6s ease-in-out 1.5s infinite;
+}
+
+.ny-animate-shimmer {
+  animation: ny-shimmer-sweep 3.5s ease-in-out infinite;
+}
+
+.ny-animate-badge-drop {
+  animation: ny-badge-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+

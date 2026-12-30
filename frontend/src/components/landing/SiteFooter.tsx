@@ -4,6 +4,7 @@ import { Facebook, Instagram, Linkedin } from "lucide-react";
 
 import { HmrcMtdRecognisedMark } from "@/components/brand/HmrcMtdRecognisedMark";
 import { SelfSubmitLogo } from "@/components/brand/SelfSubmitLogo";
+import { NewYearFooterDecor } from "@/components/landing/NewYearRibbon";
 import { FooterCopyright } from "@/components/legal/CompanyDetails";
 
 function TikTokIcon({ className }: { className?: string }) {
@@ -18,8 +19,9 @@ const linkClass = "text-sm text-gray-300 no-underline transition hover:text-bran
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-20 mt-auto w-full border-t border-white/10 bg-[#1a1d1f] text-white">
-      <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-14 lg:px-10">
+    <footer className="relative z-20 mt-auto w-full overflow-hidden border-t border-white/10 bg-[#1a1d1f] text-white">
+      <NewYearFooterDecor />
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-14 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1.35fr_2fr] lg:gap-14">
           <div>
             <div className="flex flex-wrap items-center gap-4 sm:gap-5">

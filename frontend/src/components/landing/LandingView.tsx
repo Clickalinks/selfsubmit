@@ -21,7 +21,7 @@ export function LandingView() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden bg-white">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-white">
       <SiteHeader showHmrcMark={false} />
       <MtdInfoBlocksSection />
       <MtdInsightsSection />
