@@ -1,8 +1,7 @@
-/** New Year badge and gold patterns: 31 December 2026 through 5 January 2027. */
+/** New Year badge and gold patterns: 30 December 2026 through 5 January 2027. */
 export function isNewYearSeason(date = new Date()) {
-  if (process.env.NODE_ENV !== "production") return true;
   const time = date.getTime();
-  const start = new Date(2026, 11, 31).getTime();
-  const end = new Date(2027, 0, 6).getTime();
+  const start = Date.parse("2026-12-30T00:00:00Z");
+  const end = Date.parse("2027-01-06T00:00:00Z");
   return time >= start && time < end;
 }
